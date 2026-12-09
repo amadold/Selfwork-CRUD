@@ -1,0 +1,32 @@
+body,
+html {
+    height: 100vh;
+}
+
+main {
+    flex: 1;
+}
+
+
+.img-custom {
+    display: grid;
+    place-items: center;
+}
+
+.card-custom {
+    display: grid;
+    place-items: center;
+}
+
+.btn-confirmation {
+    position: absolute;
+    top: 90%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+footer {
+    position: sticky;
+    top: 100%;
+    right: 0;
+}
