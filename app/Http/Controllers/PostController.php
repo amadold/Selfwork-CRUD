@@ -29,7 +29,7 @@ class PostController extends Controller implements HasMiddleware
             'title' => $request->title,
             'author' => $request->author,
             'content' => $request->content,
-            'img' => $request->file('img') ? $request->file('img')->store('images', 'public') : '/media/mountain.jpg'
+            'img' => $request->file('img') ? $request->file('img')->store('images', 'public') : 'media/mountain.jpg'
         ]);
 
         return redirect(route('confirmation'));

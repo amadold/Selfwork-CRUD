@@ -1,6 +1,6 @@
 <x-layout>
     <x-navbar />
-    <h2 class="text-center my-5">All Posts</h2>
+    <h2 class="text-center my-5">All Products</h2>
     <div class="container">
         <div class="d-flex align-items-center justify-content-around flex-wrap">
             @foreach ($products as $product)

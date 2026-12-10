@@ -43,7 +43,7 @@ class ProductController extends Controller implements HasMiddleware
             'title' => $request->title,
             'content' => $request->content,
             'price' => $request->price,
-            'img' => $request->file('img') ? $request->file('img')->store('images', 'public') : '/media/mountain.jpg'
+            'img' => $request->file('img') ? $request->file('img')->store('images', 'public') : 'media/mountain.jpg'
         ]);
         return redirect(route('products_index'));
     }
