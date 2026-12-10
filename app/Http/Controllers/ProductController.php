@@ -70,10 +70,12 @@ class ProductController extends Controller implements HasMiddleware
     public function update(Request $request, Product $product)
     {
         $product->update([
+            'title' => $request->title,
             'content' => $request->content,
-            'price' => $request->price
+            'price' => $request->price,
+            'img' => $request->file('img') ? $request->file('img')->store('images', 'public') : 'media/mountain.jpg'
         ]);
-        return redirect(route('show_product', compact('product')));
+        return redirect(route('products_index', compact('product')));
     }
 
     /**

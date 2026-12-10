@@ -65,9 +65,13 @@ class PostController extends Controller implements HasMiddleware
     public function update(Request $request, Post $post)
     {
         $post->update([
+            'title' => $request->title,
+            'author' => $request->author,
             'content' => $request->content,
+            'img' => $request->file('img') ? $request->file('img')->store('images', 'public') : 'media/mountain.jpg'
         ]);
-        return redirect(route('show_post', compact('post')));
+
+        return redirect(route('index', compact('post')));
     }
 
     /**

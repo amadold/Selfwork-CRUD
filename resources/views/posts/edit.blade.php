@@ -6,13 +6,15 @@
         @method('put')
         <div class="mb-3">
             <label for="title" class="form-label">Title</label>
-            <input type="text" class="form-control" id="title" name="title" value="{{ $post->title }}" disabled
-                readonly>
+            <input type="text" class="form-control" id="title" name="title" value="{{ $post->title }}">
         </div>
         <div class="mb-3">
             <label for="author" class="form-label">Author</label>
-            <input type="text" class="form-control" id="author" name="author" value="{{ $post->author }}"
-                disabled readonly>
+            <input type="text" class="form-control" id="author" name="author" value="{{ $post->author }}">
+        </div>
+        <div class="form-field">
+            <label for="img" class="form-label">Default file input example</label>
+            <input class="form-control" type="file" id="img" name="img">
         </div>
         <div class="form-field">
             <label for="content" class="form-label">Message</label>
