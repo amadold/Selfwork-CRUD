@@ -10,10 +10,11 @@
                         <h5 class="mt-2 mb-0">{{ $product->title }}</h5>
                         <p class="card-text fg-2">{{ $product->content }}</p>
                         <p class="card-text fg-2">{{ $product->price }}€</p>
-                        @auth
-                            <button class="btn-outline theme-primary"><a class="text-decoration-none"
-                                    href="{{ route('show_product', compact('product')) }}">Details</a></button>
-                        @endauth
+                        @if ($product->user_id != null)
+                            <p class="card-text fg-2">Created by: {{ $product->user->name }}</p>
+                        @endif
+                        <button class="btn-outline theme-primary"><a class="text-decoration-none"
+                                href="{{ route('show_product', compact('product')) }}">Details</a></button>
                     </div>
                 </div>
             @endforeach

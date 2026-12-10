@@ -7,13 +7,14 @@ use App\Models\Post;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class PostController extends Controller implements HasMiddleware
 {
     public static function middleware(): array
     {
         return [
-            new Middleware('auth', except: ['index'])
+            new Middleware('auth', except: ['index', 'show'])
         ];
     }
 
@@ -29,7 +30,8 @@ class PostController extends Controller implements HasMiddleware
             'title' => $request->title,
             'author' => $request->author,
             'content' => $request->content,
-            'img' => $request->file('img') ? $request->file('img')->store('images', 'public') : 'media/mountain.jpg'
+            'img' => $request->file('img') ? $request->file('img')->store('images', 'public') : 'media/mountain.jpg',
+            'user_id' => Auth::user()->id
         ]);
 
         return redirect(route('confirmation'));

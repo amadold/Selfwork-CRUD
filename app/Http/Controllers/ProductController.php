@@ -7,6 +7,7 @@ use App\Models\Product;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
+use Illuminate\Support\Facades\Auth;
 
 class ProductController extends Controller implements HasMiddleware
 {
@@ -14,7 +15,7 @@ class ProductController extends Controller implements HasMiddleware
     public static function middleware(): array
     {
         return [
-            new Middleware('auth', except: ['index'])
+            new Middleware('auth', except: ['index', 'show'])
         ];
     }
     /**
@@ -43,7 +44,8 @@ class ProductController extends Controller implements HasMiddleware
             'title' => $request->title,
             'content' => $request->content,
             'price' => $request->price,
-            'img' => $request->file('img') ? $request->file('img')->store('images', 'public') : 'media/mountain.jpg'
+            'img' => $request->file('img') ? $request->file('img')->store('images', 'public') : 'media/mountain.jpg',
+            'user_id' => Auth::user()->id
         ]);
         return redirect(route('products_index'));
     }
